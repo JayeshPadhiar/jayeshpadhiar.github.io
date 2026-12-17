@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# private career notes (contain DOB and internal details)
+/latex/career-context.md
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

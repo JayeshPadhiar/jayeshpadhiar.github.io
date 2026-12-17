@@ -1,0 +1,95 @@
+%==============================================================================
+% content.tex: THE one place to edit resume content.
+% Every regional template (templates/*.tex) renders this same content.
+%
+% How to edit
+%   - \Bullet{n}{text}: n is importance. 1 = always shown, 2 = shown when there
+%     is room, 3 = only on the roomiest resumes. Each template sets its own cutoff.
+%   - Dates are YYYY-MM, or "present". Templates format them.
+%   - Write % as \%  and & as \&  (it is LaTeX).
+%   - Anything you do not know yet: \TODO{what is missing}. A PDF containing a
+%     TODO will not be published by `npm run resume`.
+%   - Do not add typesetting here (no sizes, fonts, spacing); templates own the look.
+%==============================================================================
+
+%--- Identity (every region) ----------------------------------------------------------
+\def\rName{Jayesh Padhiar}
+\def\rRole{Backend Software Engineer}
+\def\rCity{Mumbai, India}
+\def\rEmail{jayeshpadhiar20@gmail.com}
+\def\rPhone{+91-7218194049}
+\def\rLinkedIn{linkedin.com/in/jayeshpadhiar}
+\def\rGitHub{github.com/JayeshPadhiar}
+\def\rSite{jayeshpadhiar.com}
+
+%--- Profile lines (used by regions that print a summary) --------------------------------
+% Short: India (2 lines). Long: UK/IE, DACH, Gulf (3 lines).
+\newcommand{\ProfileShort}{%
+  Software engineer with 4+ years at Jio, the last 3+ on backend systems (now Jio Loyalty: NestJS,
+  MongoDB, Redis). Founder of shippin.io: 200+ products and 500+ users in 3 months.}
+\newcommand{\ProfileLong}{%
+  Software engineer with 4+ years at Jio across real-time, media and rewards platforms, the last 3+ on
+  backend systems (now Jio Loyalty: NestJS, MongoDB, Redis). Founder of shippin.io: 200+ products and
+  500+ users in 3 months.}
+
+%--- Experience -----------------------------------------------------------------------------
+% \Job{company}{location}{title}{start}{end}{bullets}
+\newcommand{\ExperienceContent}{%
+  \Job{Jio}{Mumbai, India}{Software Development Engineer}{2022-07}{present}{%
+    \Bullet{1}{Develop backend microservices for Jio Loyalty, the reward-points platform behind Ajio, JioMart, Reliance Retail and Tira (NestJS, MongoDB, Redis, RabbitMQ).}
+    \Bullet{1}{Cut the points-evaluation endpoint's median response time by 67\% (207 ms to 69 ms at 500 virtual users) by eliminating redundant database calls.}
+    \Bullet{1}{Secured partner CSV uploads on a multi-partner platform by building a malware-scanning service from scratch, so only verified files reach downstream services.}
+    \Bullet{1}{Enabled bulk account management by building, from scratch, a service that updates up to 50,000 accounts per run.}
+    \Bullet{2}{Covered the APIs with Jest unit and end-to-end tests and k6 load tests of up to 500 virtual users.}
+    \Bullet{1}{Removed video lag for 50,000+ JioPC users by building, as sole developer, a Chromium extension that offloads playback from the cloud desktop to the Jio STB.}
+    \Bullet{1}{Cut API response time by 20\% on Digital Asset Management, a multi-tenant media platform, while shipping new APIs, features and database-schema migrations (Express, MySQL, RabbitMQ, Redis).}
+    \Bullet{1}{Shipped on time a JioHotstar (formerly JioCinema) reality-show fantasy game played by around 200,000 users, building its contestant APIs, Socket.IO real-time events and Angular UI (MEAN stack).}
+    \Bullet{2}{Owned the frontend of JioEngage and JioCoupons, delivering the full Coupons website and most of the pages and components behind Engage's daily gratification projects.}
+  }%
+}
+
+%--- Projects ---------------------------------------------------------------------------------
+% \Project{importance}{name}{role}{link text}{bullets}
+\newcommand{\ProjectsContent}{%
+  \Project{1}{shippin.io}{Founder}{shippin.io}{%
+    \Bullet{1}{Founded and solo-built shippin.io, a serverless software directory, growing it to 200+ listed products, 500+ users and 10,000 visitors in 3 months.}
+    \Bullet{1}{Designed the ranking engine (hourly scoring, time decay, newness boost) on Redis-buffered counters.}
+    \Bullet{1}{Built revenue verification for Stripe, Polar and DodoPayments: read-only keys encrypted with AES-256-GCM and synced daily by Inngest background jobs.}
+    \Bullet{2}{Shipped semantic search (VoyageAI, pgvector) and automated content moderation (OpenAI).}
+    \Bullet{3}{Made every page readable by AI and search agents with llms.txt, markdown mirrors and structured sitemaps.}
+  }%
+}
+
+%--- Skills -------------------------------------------------------------------------------------
+\newcommand{\SkillsContent}{%
+  % Rule: a parenthesis holds only the technology behind a capability, nothing else.
+  \SkillGroup{Languages \& Frontend}{JavaScript, TypeScript, Angular, Next.js}
+  \SkillGroup{Backend \& Architecture}{Node.js, NestJS, Microservices, REST API design, Event-driven messaging (RabbitMQ), Real-time systems (Socket.IO), Containerisation (Docker)}
+  \SkillGroup{Data}{MongoDB, MySQL, PostgreSQL, Redis, Schema design and migrations, Query optimisation, Caching and rate limiting, Vector search (Supabase pgvector)}
+  \SkillGroup{Performance \& Reliability}{Load testing (k6), End-to-end testing (Jest), Background jobs (Inngest)}
+  \SkillGroup{Security}{Secrets encryption (AES-256-GCM), Row-level security, Content moderation (OpenAI)}
+  \SkillGroup{AI}{Semantic search (VoyageAI), LLM APIs (OpenRouter), AI-assisted coding (Claude, Cursor, Hermes Agent)}%
+}
+
+%--- Education ----------------------------------------------------------------------------------
+% \Education{institution}{location}{degree}{start}{end}{detail}
+\newcommand{\EducationContent}{%
+  \Education{Pune University}{Pune, India}{Bachelor of Engineering, Information Technology}{2018-08}{2022-06}{CGPA 9.13/10}%
+}
+
+%--- Region-only facts (printed only by the regions that use them) ---------------------------
+% DACH and Gulf templates switch these on or off; US, UK/IE and India never print them.
+\def\rNationality{Indian}
+\def\rDOB{20 March 2001}
+\def\rPermitDach{Indian citizen, requires employer-sponsored work permit}
+\def\rVisaGulf{Indian citizen, requires employer-sponsored employment visa}
+\def\rNotice{\TODO{notice period}}
+% \Language{name}{CEFR level}{level in words}: the level is written both ways because some parsers
+% do not read a bare "C1". Used by the DACH and Gulf templates only.
+\newcommand{\LanguagesContent}{%
+  \Language{English}{C1}{fluent}
+  \Language{Hindi}{native}{native}%
+}
+\def\rPlace{Mumbai}
+% DACH only: drop a headshot at latex/photo.jpg and the DACH resume shows it automatically.
+\def\rPhotoFile{photo.jpg}

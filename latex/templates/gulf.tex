@@ -1,0 +1,88 @@
+%==============================================================================
+% Gulf (UAE, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain): A4, one column, up to two pages.
+% Shape follows Gulf university and employer examples (NYU Abu Dhabi CV guide, Emirates NBD
+% template, TargetJobs): a personal-details block, short summary, experience, projects,
+% education, skills, languages. Evidence for this region is thin; the personal fields are
+% switches. No photo, marital status or religion.
+% Page cap: 2.
+%==============================================================================
+\documentclass[a4paper,10pt]{article}
+\input{base}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[a4paper,left=0.7in,right=0.7in,top=0.5in,bottom=0.5in]{geometry}
+\pagestyle{empty}
+
+%--- Region switches --------------------------------------------------------------------------
+\newif\ifShowDOB         \ShowDOBtrue
+\newif\ifShowNationality \ShowNationalitytrue
+\newif\ifShowVisa        \ShowVisatrue
+\newif\ifShowNotice      \ShowNoticefalse      % turn on once \rNotice is real
+
+\renewcommand{\MaxImportance}{2}
+\renewcommand{\DateStyle}{us}
+\renewcommand{\optimized}{optimised}
+\renewcommand{\personalize}{personalise}
+\renewcommand{\PDFLang}{en-GB}
+
+\definecolor{accent}{HTML}{0B5D63}
+\definecolor{muted}{gray}{0.35}
+
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0em}{\MakeUppercase}[{\color{accent}\titlerule}]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+
+\newenvironment{BulletList}{%
+  \begin{itemize}[leftmargin=0.2in,label=\textbullet,itemsep=2pt,topsep=3pt,parsep=0pt,partopsep=0pt]%
+}{\end{itemize}}
+
+\newcommand{\Job}[6]{%
+  \par\vspace{5pt}\noindent{\bfseries #3}, #1\hfill\FormatRange{#4}{#5}\par\nobreak
+  \noindent{\color{muted}#2}\par\nobreak\vspace{1pt}
+  \begin{BulletList}#6\end{BulletList}%
+}
+\newcommand{\Project}[5]{\ifnum#1>\MaxImportance\else
+  \par\vspace{5pt}\noindent{\bfseries #2}, #3\hfill\href{https://#4}{#4}\par\nobreak\vspace{1pt}
+  \begin{BulletList}#5\end{BulletList}%
+\fi}
+\newcommand{\SkillGroup}[2]{\par\noindent{\bfseries #1:} #2\par\vspace{1.5pt}}
+\newcommand{\Education}[6]{%
+  \par\noindent{\bfseries #3}, #1\hfill\FormatRange{#4}{#5}\par\nobreak
+  \noindent{\color{muted}#2\ \textbar\ #6}\par%
+}
+\def\LangSep{}
+\newcommand{\Language}[3]{\LangSep\ifstrequal{#2}{#3}{#1 (#2)}{#1 (#3, #2)}\gdef\LangSep{\unskip, }}
+
+\input{content}
+
+\begin{document}
+
+{\fontsize{24}{28}\selectfont\bfseries\color{accent}\rName}\par
+{\large\color{muted}\rRole}\par\vspace{4pt}
+\noindent\rCity\ \textbar\ \rPhone\ \textbar\ \href{mailto:\rEmail}{\rEmail}\par
+\noindent\href{https://\rLinkedIn}{\rLinkedIn}\ \textbar\ \href{https://\rGitHub}{\rGitHub}\ \textbar\
+\href{https://\rSite}{\rSite}\par
+
+\section{Personal details}
+\ifShowNationality\noindent{\bfseries Nationality:} \rNationality\par\fi
+\ifShowDOB\noindent{\bfseries Date of birth:} \rDOB\par\fi
+\ifShowVisa\noindent{\bfseries Visa status:} \rVisaGulf\par\fi
+\ifShowNotice\noindent{\bfseries Notice period:} \rNotice\par\fi
+
+\section{Summary}
+\ProfileShort
+
+\section{Experience}
+\ExperienceContent
+
+\section{Projects}
+\ProjectsContent
+
+\section{Education}
+\EducationContent
+
+\section{Skills}
+\SkillsContent
+\par\noindent{\bfseries Spoken languages:} \LanguagesContent\par
+
+
+\end{document}

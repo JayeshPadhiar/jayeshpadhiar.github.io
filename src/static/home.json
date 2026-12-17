@@ -29,7 +29,7 @@
     "buttons": [
       {
         "label": "Resume",
-        "url": "/files/Jayesh_Padhiar_Resume.pdf"
+        "url": "/resume"
       },
       {
         "label": "Now",
@@ -38,7 +38,7 @@
     ]
   },
   "about": [
-    "I'm a founder and builder. I'm building shippin.io, a permanent software discovery directory, and I'm still an engineer at Jio, where I've worked on high-traffic platforms, real-time systems, and internal tools — mostly using JavaScript, TypeScript, Angular, React, and Node.js. I like being where code meets real-world impact, and where things are built with care.",
+    "I'm a founder and builder. I'm building shippin.io, a permanent software discovery directory, and I'm still an engineer at Jio, where I build backend microservices for Jio Loyalty and have shipped real-time, media and rewards platforms — mostly with TypeScript, Node.js, NestJS and Angular. I like being where code meets real-world impact, and where things are built with care.",
     "Outside of work, I like making side projects that solve small, interesting problems — whether it's automating a task, experimenting with design, or just learning something new. I enjoy working across the stack, especially when I get to keep things simple, fast, and intuitive.",
     "When I'm not at my desk, you'll probably find me in the mountains, out on a run, reading something existential, or watching/playing football. I like quiet challenges — whether it's climbing a peak, finishing a long book, or running a half marathon (done!) — and just trying to get better at what I do without rushing the process.",
     "That's me, mostly...the rest changes with the next idea!"
@@ -46,62 +46,73 @@
   "products": [
     {
       "title": "shippin.io",
-      "description": "A permanent software discovery directory.",
+      "description": "A permanent software discovery directory: 200+ products, 500+ users and 10,000 visitors within 3 months of launch.",
       "url": "https://shippin.io"
     }
   ],
   "skills": [
     {
-      "title": "Languages",
+      "title": "Languages & Frontend",
       "icon": "fa-solid fa-language",
       "skills": [
         "JavaScript",
         "TypeScript",
-        "Python",
-        "HTML5"
-      ]
-    },
-    {
-      "title": "Databases",
-      "icon": "fa-solid fa-database",
-      "skills": [
-        "MongoDB",
-        "SQL",
-        "Redis",
-        "GraphQL"
-      ]
-    },
-    {
-      "title": "Frontend",
-      "icon": "fa-solid fa-code",
-      "skills": [
         "Angular",
-        "React",
-        "Next.js",
-        "Tailwind CSS",
-        "Bootstrap"
+        "Next.js"
       ]
     },
     {
-      "title": "Backend",
+      "title": "Backend & Architecture",
       "icon": "fa-solid fa-server",
       "skills": [
         "Node.js",
-        "Express",
-        "Socket.IO",
-        "RabbitMQ"
+        "NestJS",
+        "Microservices",
+        "REST API design",
+        "Event-driven messaging (RabbitMQ)",
+        "Real-time systems (Socket.IO)",
+        "Containerisation (Docker)"
       ]
     },
     {
-      "title": "Tools & Platforms",
-      "icon": "fa-solid fa-toolbox",
+      "title": "Data",
+      "icon": "fa-solid fa-database",
       "skills": [
-        "Git",
-        "Docker",
-        "Postman",
-        "GCP",
-        "AWS",
-        "Figma"
+        "MongoDB",
+        "MySQL",
+        "PostgreSQL",
+        "Redis",
+        "Schema design and migrations",
+        "Query optimisation",
+        "Caching and rate limiting",
+        "Vector search (Supabase pgvector)"
+      ]
+    },
+    {
+      "title": "Performance & Reliability",
+      "icon": "fa-solid fa-gauge-high",
+      "skills": [
+        "Load testing (k6)",
+        "End-to-end testing (Jest)",
+        "Background jobs (Inngest)"
+      ]
+    },
+    {
+      "title": "Security",
+      "icon": "fa-solid fa-shield-halved",
+      "skills": [
+        "Secrets encryption (AES-256-GCM)",
+        "Row-level security",
+        "Content moderation (OpenAI)"
+      ]
+    },
+    {
+      "title": "AI",
+      "icon": "fa-solid fa-brain",
+      "skills": [
+        "Semantic search (VoyageAI)",
+        "LLM APIs (OpenRouter)",
+        "AI-assisted coding (Claude, Cursor, Hermes Agent)"
       ]
     }
   ],
@@ -114,29 +125,15 @@
           "period": "July 2022 — Present",
           "title": "Software Development Engineer",
           "description": [
-            "Developed REST APIs for Digital Access Management system and optimised the existing code to reduce API response time by 20%.",
-            "Engineered AI tagging and asset parsing logic to process 1TB+ assets efficiently using Elasticsearch, Kibana, Logstash, and Google Cloud Storage.",
-            "Contributed to the business logic of several gratification engagements, increasing user participation and backend reliability.",
-            "Integrated Redis and RabbitMQ in backend projects, enhancing API response speed and supporting high-throughput, low-latency data processing.",
-            "Implemented WebSocket based real-time communication for multiplayer apps, supporting a high volume of concurrent users seamlessly.",
-            "Mentored 5+ junior developers, delivering KT sessions and implementing Agile methodologies to enhance team productivity and code quality.",
-            "Led frontend development for responsive B2B/B2C sites (JioEngage, JioCoupons), driving 50K+ monthly visitors and dynamic CMS content management.",
-            "Developed a multiplayer gratification platform for JioCinema, scaling to 150K+ active users and ensuring seamless user experience.",
-            "Built a cross-browser JavaScript extension for JioPC, reducing bandwidth latency by 40% and improving media streaming via native communication.",
-            "Upgraded codebase from Angular 8 to 14, applying best practices to boost application performance, maintainability, and security."
-          ]
-        }
-      ]
-    },
-    {
-      "company": "Eshopbox",
-      "location": "Pune, MH",
-      "roles": [
-        {
-          "period": "Jan 2022 - July 2022",
-          "title": "Software Developer",
-          "description": [
-            "Used MEAN Stack (MongoDB, Express.js, Angular, Node.js) to develop a customer portal, enabling users to personalize product settings and manage interactions, improving user experience and client satisfaction."
+            "Develop backend microservices for Jio Loyalty, the reward-points platform behind Ajio, JioMart, Reliance Retail and Tira (NestJS, MongoDB, Redis, RabbitMQ).",
+            "Cut the points-evaluation endpoint's median response time by 67% (207 ms to 69 ms at 500 virtual users) by eliminating redundant database calls.",
+            "Secured partner CSV uploads on a multi-partner platform by building a malware-scanning service from scratch, so only verified files reach downstream services.",
+            "Enabled bulk account management by building, from scratch, a service that updates up to 50,000 accounts per run.",
+            "Covered the APIs with Jest unit and end-to-end tests and k6 load tests of up to 500 virtual users.",
+            "Removed video lag for 50,000+ JioPC users by building, as sole developer, a Chromium extension that offloads playback from the cloud desktop to the Jio STB.",
+            "Cut API response time by 20% on Digital Asset Management, a multi-tenant media platform, while shipping new APIs, features and database-schema migrations (Express, MySQL, RabbitMQ, Redis).",
+            "Shipped on time a JioHotstar (formerly JioCinema) reality-show fantasy game played by around 200,000 users, building its contestant APIs, Socket.IO real-time events and Angular UI (MEAN stack).",
+            "Owned the frontend of JioEngage and JioCoupons, delivering the full Coupons website and most of the pages and components behind Engage's daily gratification projects."
           ]
         }
       ]
@@ -145,16 +142,6 @@
   "projects": {
     "visible": false,
     "items": [
-      {
-        "title": "Resume Analyzer",
-        "description": "An open-source Resume Analyzer and Ranking tool for recruiters and candidates.",
-        "url": "https://github.com/Yashdew/Assessor"
-      },
-      {
-        "title": "Customer Portal",
-        "description": "AnjularJS based freelance project designed for companies to provide a solution to the users to create and update profile settings.",
-        "url": "https://github.com/JayeshPadhiar/customer-portal"
-      },
       {
         "title": "Cowin Booking Automation",
         "description": "A Python Script to automate searching of available vaccination centers in the city and hence booking.",

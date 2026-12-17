@@ -16,7 +16,6 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: "/resume", destination: "/files/Jayesh_Padhiar_Resume.pdf", permanent: false },
       // Old filter URLs from before /posts/[type] existed.
       {
         source: "/posts",

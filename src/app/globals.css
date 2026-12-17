@@ -123,3 +123,27 @@
 :root[data-theme="dark"] .theme-toggle .theme-icon-moon {
   display: none;
 }
+
+/* /resume: hovering or focusing a region (list row or map dots) lights that region on the map. */
+@layer components {
+  .map-land { stroke: var(--border-strong); }
+  .map-dots { stroke: var(--subtle); transition: stroke 0.15s, stroke-width 0.15s, filter 0.15s; }
+  .map-hit { stroke: transparent; }
+  .resume-row { transition: background-color 0.15s; }
+  .resume:has([data-region="india"]:is(:hover, :focus-visible)) .map-dots[data-region="india"],
+  .resume:has([data-region="us-canada"]:is(:hover, :focus-visible)) .map-dots[data-region="us-canada"],
+  .resume:has([data-region="uk-ireland"]:is(:hover, :focus-visible)) .map-dots[data-region="uk-ireland"],
+  .resume:has([data-region="dach"]:is(:hover, :focus-visible)) .map-dots[data-region="dach"],
+  .resume:has([data-region="gulf"]:is(:hover, :focus-visible)) .map-dots[data-region="gulf"] {
+    stroke: var(--foreground);
+    stroke-width: 0.95;
+    filter: drop-shadow(0 0 3px var(--foreground));
+  }
+  .resume:has([data-region="india"]:is(:hover, :focus-visible)) .resume-row[data-region="india"],
+  .resume:has([data-region="us-canada"]:is(:hover, :focus-visible)) .resume-row[data-region="us-canada"],
+  .resume:has([data-region="uk-ireland"]:is(:hover, :focus-visible)) .resume-row[data-region="uk-ireland"],
+  .resume:has([data-region="dach"]:is(:hover, :focus-visible)) .resume-row[data-region="dach"],
+  .resume:has([data-region="gulf"]:is(:hover, :focus-visible)) .resume-row[data-region="gulf"] {
+    background: var(--surface);
+  }
+}

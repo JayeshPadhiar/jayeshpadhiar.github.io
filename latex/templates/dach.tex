@@ -1,0 +1,122 @@
+%==============================================================================
+% Germany / Austria / Switzerland: A4, English text with the German CV structure, up to two pages.
+% Shape follows German university and employment-agency guidance (KIT, TU Dresden, LMU, BA):
+% personal data block, dates in a left column, reverse chronological, month/year dates,
+% language levels as CEFR plus words, closing place and date.
+% The date-left layout is a plain list (no table, no columns, no text boxes) so the text layer
+% stays in reading order; the build script checks that.
+% Switches below turn the optional personal fields and the photo on or off.
+% Page cap: 2.
+%==============================================================================
+\documentclass[a4paper,10pt]{article}
+\input{base}
+\usepackage{lmodern}         % Latin Modern Sans (Palatino/Charter metrics are not installed)
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{graphicx}
+\usepackage[a4paper,left=0.75in,right=0.7in,top=0.45in,bottom=0.45in]{geometry}
+\pagestyle{empty}
+
+%--- Region switches (the only place DACH-specific choices live) --------------------------
+\newif\ifShowPhoto       \ShowPhotofalse       % turns on by itself when the file \rPhotoFile (latex/photo.jpg) exists
+\newif\ifShowDOB         \ShowDOBtrue
+\newif\ifShowNationality \ShowNationalitytrue
+\newif\ifShowPermit      \ShowPermittrue
+
+\renewcommand{\MaxImportance}{3}
+\renewcommand{\DateStyle}{de}
+\renewcommand{\PresentWord}{today}
+\renewcommand{\optimized}{optimised}
+\renewcommand{\personalize}{personalise}
+\renewcommand{\PDFLang}{en-GB}
+
+\definecolor{muted}{gray}{0.35}
+\newcommand{\LeftW}{1.15in}   % width of the date / label column
+
+%--- Sections ---------------------------------------------------------------------------
+\titleformat{\section}{\large\bfseries\scshape}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+
+%--- Date-left rows: a plain list, label column on the left --------------------------------
+\newenvironment{Rows}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{\dimexpr\LeftW+0.15in\relax}\setlength{\labelwidth}{\LeftW}%
+    \setlength{\labelsep}{0.15in}\setlength{\itemsep}{3pt}\setlength{\topsep}{0pt}%
+    \setlength{\parsep}{0pt}\setlength{\partopsep}{0pt}\setlength{\itemindent}{0pt}%
+    \renewcommand{\makelabel}[1]{\makebox[\labelwidth][l]{##1}}}%
+}{\end{list}}
+
+\newenvironment{BulletList}{%
+  \begin{itemize}[leftmargin=0.18in,label=\textbullet,itemsep=1.5pt,topsep=2pt,parsep=0pt,partopsep=0pt]%
+}{\end{itemize}}
+
+%--- Entries ---------------------------------------------------------------------------------
+\newcommand{\Job}[6]{%
+  \item[\FormatRange{#4}{#5}]{\bfseries #3}, #1, {\color{muted}#2}\par\nobreak
+  \begin{BulletList}#6\end{BulletList}%
+}
+\newcommand{\Project}[5]{\ifnum#1>\MaxImportance\else
+  \item[#3]{\bfseries #2}\ifstrequal{#2}{#4}{}{, \href{https://#4}{#4}}\par\nobreak
+  \begin{BulletList}#5\end{BulletList}%
+\fi}
+\newcommand{\SkillGroup}[2]{\item[#1]#2}
+\newcommand{\Education}[6]{%
+  \item[\FormatRange{#4}{#5}]{\bfseries #3}, #1, {\color{muted}#2}\par\nobreak #6%
+}
+
+\def\LangSep{}
+\newcommand{\Language}[3]{\LangSep\ifstrequal{#2}{#3}{#1 (#2)}{#1 (#3, #2)}\gdef\LangSep{\unskip, }}
+\newcommand{\PersonalRow}[2]{\item[#1]#2}
+
+\newcommand{\NameBlock}{%
+  {\fontsize{24}{28}\selectfont\bfseries\rName}\par
+  {\large\color{muted}\rRole}\par\vspace{4pt}
+  \noindent\rCity\ \textbar\ \rPhone\ \textbar\ \href{mailto:\rEmail}{\rEmail}\par
+  \noindent\href{https://\rLinkedIn}{\rLinkedIn}\ \textbar\ \href{https://\rGitHub}{\rGitHub}\ \textbar\
+  \href{https://\rSite}{\rSite}\par
+}
+
+%--- Document --------------------------------------------------------------------------------
+\input{content}
+\IfFileExists{\rPhotoFile}{\ShowPhototrue}{}
+
+\begin{document}
+
+\ifShowPhoto
+  \noindent\begin{minipage}[t]{0.78\textwidth}\NameBlock\end{minipage}\hfill
+  \raisebox{-\height}{\includegraphics[height=1.3in]{\rPhotoFile}}\par
+\else
+  \NameBlock
+\fi
+
+\section{Personal data}
+\begin{Rows}
+  \ifShowDOB\PersonalRow{Date of birth}{\rDOB}\fi
+  \ifShowNationality\PersonalRow{Nationality}{\rNationality}\fi
+  \ifShowPermit\PersonalRow{Work permit}{\rPermitDach}\fi
+\end{Rows}
+
+\section{Profile}
+\ProfileLong
+
+\section{Professional experience}
+\begin{Rows}\ExperienceContent\end{Rows}
+
+\section{Education}
+\begin{Rows}\EducationContent\end{Rows}
+
+\section{Projects}
+\begin{Rows}\ProjectsContent\end{Rows}
+
+% Kept in one block so the Skills rows never split across the page break.
+\par\noindent\begin{minipage}{\textwidth}
+\section{Skills}
+\begin{Rows}\SkillsContent
+  \item[Spoken languages]\LanguagesContent
+\end{Rows}
+\end{minipage}
+
+
+\vspace{12pt}
+\noindent\rPlace, \the\day.\the\month.\the\year
+
+\end{document}
