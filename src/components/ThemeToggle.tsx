@@ -14,7 +14,7 @@ export default function ThemeToggle() {
 	};
 
 	return (
-		<button type="button" onClick={toggle} aria-label="Toggle light/dark theme" className="theme-toggle cursor-pointer px-2 py-1 mr-2">
+		<button type="button" onClick={toggle} aria-label="Toggle light/dark theme" className="theme-toggle cursor-pointer px-2 py-1">
 			<i className="fa-solid fa-sun theme-icon-sun" aria-hidden="true"></i>
 			<i className="fa-solid fa-moon theme-icon-moon" aria-hidden="true"></i>
 		</button>

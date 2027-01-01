@@ -1,40 +1,37 @@
-import MainContent from "@/components/MainContent";
-import PostCard from "@/components/PostCard";
+import PostRows, { PostCover } from "@/components/PostRows";
+import Chapter from "@/components/stage/Chapter";
 import type { PostType } from "@/lib/content";
-import { POST_INTROS, POST_LABELS, POST_SOURCES, posts as allPosts, postsOfType } from "@/lib/posts";
+import { POST_INTROS, POST_LABELS, POST_SOURCES, POST_TYPES, postsOfType } from "@/lib/posts";
+import home from "@/static/home.json";
 
-// With no type, lists every post.
+// With no type, lists every post, grouped by type.
 export default function PostList({ type }: { type?: PostType }) {
-	const title = type ? POST_LABELS[type] : "Posts";
-	const intro = type ? POST_INTROS[type] : undefined;
-	const posts = type ? postsOfType(type) : allPosts;
 	const source = type ? POST_SOURCES[type] : undefined;
 
+	const newest = postsOfType(type ?? POST_TYPES[0])[0];
+
 	return (
-		<MainContent>
-			<section id="posts" className="w-full md:max-w-4xl flex flex-col items-start justify-start gap-4 py-8 mx-auto">
-				<h1 className="text-2xl font-bold">{title}</h1>
-				{intro && <p className="text-sm text-muted">{intro}</p>}
+		<Chapter page title={type ? POST_LABELS[type] : "Writing"} art={<PostCover post={newest} />}>
+			<h1 className="heading">{type ? POST_INTROS[type] : home.writing.headline}</h1>
 
-				{posts.length > 0 ? (
-					<ul className="w-full flex flex-col items-start justify-start gap-4">
-						{posts.map((post) => (
-							<li key={post.link} className="w-full">
-								<PostCard post={post} titleAs="h2" />
-							</li>
-						))}
-					</ul>
-				) : (
-					<p className="w-full text-subtle text-center py-8">No posts found.</p>
-				)}
+			{type ? (
+				<PostRows posts={postsOfType(type)} />
+			) : (
+				POST_TYPES.map((postType) => (
+					<div key={postType} className="flex flex-col gap-3">
+						<h2 className="subheading">{POST_LABELS[postType]}</h2>
+						<p className="soft">{POST_INTROS[postType]}</p>
+						<PostRows posts={postsOfType(postType)} titleAs="h3" />
+					</div>
+				))
+			)}
 
-				{source && (
-					<p className="text-subtle text-sm mt-auto">
-						For more writing, find me on{" "}
-						<a href={source.url} target="_blank" rel="noopener noreferrer" className="text-foreground font-bold">{source.name}</a>.
-					</p>
-				)}
-			</section>
-		</MainContent>
+			{source && (
+				<p className="text-sm text-subtle">
+					For more writing, find me on{" "}
+					<a href={source.url} target="_blank" rel="noopener noreferrer" className="link text-foreground">{source.name}</a>.
+				</p>
+			)}
+		</Chapter>
 	);
 }

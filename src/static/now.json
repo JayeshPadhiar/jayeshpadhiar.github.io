@@ -1,48 +1,25 @@
 {
-  "attribution": "This page is inspired by <a href='https://nownownow.com/about' class='underline' target='_blank' rel='noopener noreferrer'>nownownow.com</a>",
-  "lastUpdated": "October 2026",
-  "sections": [
+  "attribution": "This page is inspired by <a href='https://nownownow.com/about' class='link' target='_blank' rel='noopener noreferrer'>nownownow.com</a>",
+  "entries": [
     {
-      "title": "Current Work",
-      "description": "Founder and builder of shippin.io, and an engineer at Jio.",
+      "month": "January 2027",
       "items": [
-        "Building shippin.io, a permanent software discovery directory.",
-        "At Jio, primarily focused on backend development.",
-        "Optimizing backend services and API performance."
-      ]
-    },
-    {
-      "title": "Side Projects",
-      "description": "Building things nobody asked for, but everyone will definitely need (someday).",
-      "items": [
-        "Personal portfolio site built with Next.js and TypeScript",
-        "Dabbling in new web tech and frameworks"
-      ]
-    },
-    {
-      "title": "Focus",
-      "description": "What I'm putting my energy into right now:",
-      "items": [
-        "Reaching out to more people.",
-        "Growing my X audience.",
-        "Building an audience I can tell more and more about shippin.io."
-      ]
-    },
-    {
-      "title": "Health & Habits",
-      "description": "Trying to be healthy!",
-      "items": [
-        "Completed a half marathon! <a href='https://www.strava.com/activities/20440902182' class='underline' target='_blank' rel='noopener noreferrer'>See it on Strava</a>",
-        "Hitting calisthenics 3 times a week",
-        "Sticking to a solid sleep schedule."
-      ]
-    },
-    {
-      "title": "Upcoming Goals",
-      "description": "What I'm working toward:",
-      "items": [
-        "Train for a full marathon.",
-        "Grow shippin.io."
+        {
+          "label": "shippin.io",
+          "text": "Building acquisitions. Listings and email contact work today. Chat, offers, payments and transfer are next."
+        },
+        {
+          "label": "X",
+          "text": "Posting about shippin.io, engineering and running."
+        },
+        {
+          "label": "Running",
+          "text": "Training for the Ladakh Marathon, with another half first."
+        },
+        {
+          "label": "Reading",
+          "text": "Autobiography of a Yogi."
+        }
       ]
     }
   ]

@@ -1,0 +1,38 @@
+{
+  "headline": "I built it alone, mostly after work.",
+  "sections": [
+    {
+      "title": "Why",
+      "paragraphs": [
+        "Building a product is one job. Then it needs visitors, proof, maybe a partner, maybe a buyer, and those usually live in different places.",
+        "shippin.io puts them on one listing."
+      ]
+    },
+    {
+      "title": "What you get",
+      "items": [
+        { "lead": "Visibility.", "text": "Ranked hourly on what people actually do." },
+        { "lead": "Verified revenue.", "text": "From Stripe, Dodo Payments, Polar or Paddle." },
+        { "lead": "Collaborators.", "text": "Post a role. People apply." },
+        { "lead": "Promotion.", "text": "Sidebar slots, Leading Bids, or <a href='https://shippin.io/advertise/run' class='link' target='_blank' rel='noopener noreferrer'>sponsor my run</a>." },
+        { "lead": "An exit.", "text": "List from $500 and buyers email you." }
+      ]
+    },
+    {
+      "title": "The honest part",
+      "paragraphs": ["Selling is early. Chat, offers, payments and transfer aren't built yet, and I never hold your money."]
+    },
+    {
+      "title": "The hard part",
+      "paragraphs": ["Building it was the easier half. Getting people to show up was harder."]
+    },
+    {
+      "title": "Under the hood",
+      "paragraphs": ["Next.js, Supabase with pgvector, VoyageAI for search by meaning, Inngest for background jobs, Upstash Redis."]
+    },
+    {
+      "title": "Next",
+      "paragraphs": ["The acquisition flow, end to end."]
+    }
+  ]
+}

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import PostList from "@/components/PostList";
 
 export const metadata: Metadata = {
-	title: "Posts",
-	description: "Blogs and articles written by Jayesh Padhiar.",
+	title: "Writing",
+	description: "Blogs and articles by Jayesh Padhiar.",
 	alternates: { canonical: "/posts" },
 };
 

@@ -16,7 +16,6 @@
     "papaparse": "^5.7.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
-    "react-github-calendar": "^4.5.11",
     "server-only": "^0.0.1"
   },
   "devDependencies": {

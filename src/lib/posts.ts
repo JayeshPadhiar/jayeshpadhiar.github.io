@@ -8,13 +8,14 @@ export const POST_LABELS: Record<PostType, string> = {
 	article: "Articles",
 };
 
-// One-line clarification shown under a section's heading.
-export const POST_INTROS: Partial<Record<PostType, string>> = {
-	blog: "Book reviews and other writing.",
+// The line that heads each list.
+export const POST_INTROS: Record<PostType, string> = {
+	blog: "Life, books and whatever else.",
+	article: "Things I tried, then wrote down.",
 };
 
 export const POST_DESCRIPTIONS: Record<PostType, string> = {
-	blog: "Book reviews and other writing by Jayesh Padhiar.",
+	blog: "Blogs by Jayesh Padhiar: life, books and other things.",
 	article: "Articles by Jayesh Padhiar.",
 };
 

@@ -6,40 +6,50 @@
 }
 
 /*
- * Design tokens. Light is the default; the inline script in layout.tsx sets data-theme before first paint.
+ * Design tokens. Dark is the default; the inline script in layout.tsx sets data-theme before first paint.
  * Use these via Tailwind (text-muted, bg-surface, border-border, ...) instead of fading foreground with
- * opacity: foreground/50 on white is only 3.4:1, below WCAG AA for text.
+ * opacity. These colour the text side; the stage (--tone) is the same in both themes.
  */
 :root {
-  color-scheme: light;
-  --background: #ffffff;
-  --foreground: #171717;
-  --muted: #4d4d4d; /* secondary text */
-  --subtle: #6b6b6b; /* captions, tertiary text */
-  --surface: #f2f2f2; /* chips, hover fills */
-  --border: #ebebeb;
-  --border-strong: #c9c9c9;
-  --focus: #0070f3;
-  --success: #147a3a;
-  --warning: #9a5c06;
-  --star: #d97706;
-  /* Sticky header height on md+; the sticky hero uses it. */
-  --header-h: 4.0625rem;
+  color-scheme: dark;
+  --background: #121316;
+  --foreground: #e9eaee;
+  --muted: #a4a7b0; /* secondary text */
+  --subtle: #8b8f99; /* captions, tertiary text */
+  --surface: #1d1f24; /* hover fills */
+  --border: #26282e;
+  --border-strong: #42454e;
+  --focus: #6ea0ff;
+  --star: #fbbf24;
+
+  /* The stage, everywhere: walnut with cream ink. */
+  --tone: #4e2c17;
+  --tone-ink: #f8eee2;
+
+  --header-h: 4.5rem;
+  --stage-w: 46%;
+  --inset: 1.5rem; /* left edge of the text */
+  --stage-pad: 1.5rem;
 }
 
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --background: #0a0a0a;
-  --foreground: #ededed;
-  --muted: #a1a1a1;
-  --subtle: #878787;
-  --surface: #1a1a1a;
-  --border: #2e2e2e;
-  --border-strong: #454545;
-  --focus: #3291ff;
-  --success: #4ade80;
-  --warning: #fbbf24;
-  --star: #fbbf24;
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #16171a;
+  --muted: #55585f;
+  --subtle: #686b73;
+  --surface: #f2f3f5;
+  --border: #e6e7ea;
+  --border-strong: #c3c6cd;
+  --focus: #1a56db;
+  --star: #b45309;
+}
+
+@media (min-width: 60rem) {
+  :root {
+    --inset: clamp(2rem, 6vw, 6rem);
+    --stage-pad: clamp(2rem, 4vw, 4rem);
+  }
 }
 
 @theme inline {
@@ -51,15 +61,19 @@
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
   --color-focus: var(--focus);
-  --color-success: var(--success);
-  --color-warning: var(--warning);
   --color-star: var(--star);
 }
 
 @layer base {
   html {
-    /* Anchors like /#contact must clear the sticky header (taller than --header-h when the nav wraps on mobile). */
-    scroll-padding-top: 5rem;
+    /* Anchors must clear the sticky header, which wraps onto two rows on phones. */
+    scroll-padding-top: 6rem;
+  }
+
+  @media (min-width: 60rem) {
+    html {
+      scroll-padding-top: var(--header-h);
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -71,28 +85,264 @@
   body {
     background: var(--background);
     color: var(--foreground);
+    font-size: 1.125rem;
+    line-height: 1.6;
   }
 
   :focus-visible {
     outline: 2px solid var(--focus);
-    outline-offset: 2px;
+    outline-offset: 3px;
   }
 }
 
 @layer components {
-  /* Flat, Vercel-style buttons: hairline border, solid-dark primary variant. */
+  /* ---- Header ---- */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    padding: 0.75rem var(--inset);
+    background: var(--background);
+  }
+
+  .site-name {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: center;
+    gap: 0.25rem clamp(0.75rem, 1.4vw, 1.5rem);
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+
+  .site-nav a:hover {
+    color: var(--foreground);
+  }
+
+  /* ---- Chapters: stacked on narrow screens ---- */
+  .stage-ground {
+    display: none;
+  }
+
+  .chapter {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .chapter-art {
+    order: -1;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    min-height: 40svh;
+    padding: 2rem var(--inset);
+    background: var(--tone);
+    color: var(--tone-ink);
+  }
+
+  .chapter-art :focus-visible,
+  .site-name:focus-visible {
+    outline-color: currentColor;
+  }
+
+  .stage-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 0;
+  }
+
+  .stage-title {
+    font-size: 2.25rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+
+  .chapter-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    width: 100%;
+    max-width: calc(36rem + 2 * var(--inset));
+    padding: 3rem var(--inset) 4rem;
+  }
+
+  .site-footer {
+    padding: 2rem var(--inset);
+    color: var(--subtle);
+    font-size: 0.875rem;
+  }
+
+  @media (max-width: 59.999rem) {
+    /* The toggle shares the name's row, which leaves the links one row of their own. */
+    .site-header .theme-toggle {
+      position: absolute;
+      top: 0.75rem;
+      right: calc(var(--inset) - 0.5rem);
+    }
+
+    .site-name {
+      width: 100%;
+    }
+
+    /* A page with nothing on its stage only needs a band of colour, not a screenful. */
+    .chapter-art:has(> .stage-body:empty) {
+      min-height: 0;
+    }
+  }
+
+  /* ---- Split stage ---- */
+  @media (min-width: 60rem) {
+    .stage-ground {
+      display: block;
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: var(--stage-w);
+      background: var(--tone);
+    }
+
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      flex-wrap: nowrap;
+      height: var(--header-h);
+      padding: 0;
+      background: none;
+      pointer-events: none;
+    }
+
+    .site-header > * {
+      pointer-events: auto;
+    }
+
+    .site-name {
+      position: absolute;
+      left: var(--stage-pad);
+      color: var(--tone-ink);
+    }
+
+    .site-nav {
+      width: calc(100% - var(--stage-w));
+      height: 100%;
+      margin-left: var(--stage-w);
+      padding: 0 1rem 0 var(--inset);
+      background: var(--background);
+    }
+
+    .chapter {
+      justify-content: center;
+      min-height: 100svh;
+      margin-left: var(--stage-w);
+      padding: var(--header-h) 0 2rem;
+      scroll-margin-top: calc(-1 * var(--header-h));
+    }
+
+    .chapter-page {
+      justify-content: flex-start;
+      padding-top: calc(var(--header-h) + 2rem);
+    }
+
+    .chapter-art {
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 1;
+      width: var(--stage-w);
+      min-height: 0;
+      padding: var(--header-h) var(--stage-pad) var(--stage-pad);
+      background: none;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.45s, visibility 0.45s;
+    }
+
+    .chapter[data-active] .chapter-art {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .stage-title {
+      font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+    }
+
+    .chapter-text {
+      padding-block: 2rem;
+    }
+
+    .site-footer {
+      margin-left: var(--stage-w);
+    }
+  }
+
+  /* ---- Text side ---- */
+  .display {
+    font-size: clamp(3rem, 6vw, 6rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .heading {
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .subheading {
+    margin-top: 2rem;
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+
+  .lead {
+    font-size: 1.5rem;
+    line-height: 1.35;
+  }
+
+  .soft {
+    color: var(--muted);
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+
   .btn {
     display: inline-block;
-    border-radius: 6px;
+    border-radius: 8px;
     border: 1px solid var(--border-strong);
-    background: var(--background);
     color: var(--foreground);
-    padding: 0.4rem 1rem;
-    font-size: 0.875rem;
-    font-weight: 500;
+    padding: 0.65rem 1.25rem;
+    font-size: 1rem;
     line-height: 1.25rem;
     cursor: pointer;
-    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    transition: background-color 0.15s, border-color 0.15s;
   }
 
   .btn:hover {
@@ -109,25 +359,203 @@
     border-color: var(--muted);
     background: var(--muted);
   }
-}
 
-/* Theme icons: unlayered on purpose, because Font Awesome's .fa-solid sets display and is unlayered. */
-.theme-toggle .theme-icon-sun {
-  display: none;
-}
+  /* ---- Stage art ---- */
+  .portrait {
+    width: min(16rem, 100%);
+    height: auto;
+    aspect-ratio: 3 / 4;
+    align-self: center;
+    border-radius: 24px;
+    object-fit: cover;
+  }
 
-:root[data-theme="dark"] .theme-toggle .theme-icon-sun {
-  display: inline-block;
-}
+  @media (min-width: 60rem) {
+    .portrait {
+      width: min(26rem, 100%, 56svh);
+    }
 
-:root[data-theme="dark"] .theme-toggle .theme-icon-moon {
-  display: none;
-}
+    /* The hero already says the name, large. */
+    body:has(.chapter.hero[data-active]) .site-name {
+      visibility: hidden;
+    }
+  }
 
-/* /resume: hovering or focusing a region (list row or map dots) lights that region on the map. */
-@layer components {
-  .map-land { stroke: var(--border-strong); }
-  .map-dots { stroke: var(--subtle); transition: stroke 0.15s, stroke-width 0.15s, filter 0.15s; }
+  .stage-list {
+    font-size: clamp(2rem, 3.4vw, 3.25rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+
+  .stage-list a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.15em;
+  }
+
+  .stage-list li + li {
+    margin-top: 0.25em;
+  }
+
+  .quote-stack {
+    --star: #fbbf24;
+    display: grid;
+  }
+
+  .quote-stack > figure {
+    grid-area: 1 / 1;
+    align-self: center;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.6s, visibility 0.6s;
+  }
+
+  /* inherit, not visible: an off-screen chapter's art must stay hidden. */
+  .quote-stack > figure[data-shown] {
+    visibility: inherit;
+    opacity: 1;
+  }
+
+  .stage-quote {
+    max-width: 16em;
+    font-size: clamp(1.75rem, 3vw, 3rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .stage-big {
+    font-size: clamp(3rem, 7vw, 7rem);
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+  }
+
+  /* GitHub year: empty days barely lift off the walnut, busier days take on more ink. */
+  .year-graph rect { fill: color-mix(in srgb, var(--tone-ink) 14%, var(--tone)); }
+  .year-graph rect[data-level="1"] { fill: color-mix(in srgb, var(--tone-ink) 36%, var(--tone)); }
+  .year-graph rect[data-level="2"] { fill: color-mix(in srgb, var(--tone-ink) 56%, var(--tone)); }
+  .year-graph rect[data-level="3"] { fill: color-mix(in srgb, var(--tone-ink) 77%, var(--tone)); }
+  .year-graph rect[data-level="4"] { fill: var(--tone-ink); }
+  .year-graph text { fill: var(--tone-ink); font-size: 8px; }
+
+  /* ---- Rows ---- */
+  @media (min-width: 60rem) {
+    /* Home Now chapter: all entries, scrolling inside the chapter. The fade shows there is more. */
+    .now-scroll {
+      max-height: 54svh;
+      overflow-y: auto;
+      padding-bottom: 2.5rem;
+      mask-image: linear-gradient(#000 calc(100% - 2.5rem), transparent);
+    }
+
+    .now-scroll .subheading:first-child {
+      margin-top: 0;
+    }
+  }
+
+  .rows > li {
+    border-top: 1px solid var(--border);
+  }
+
+  .rows > li:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .post-cover {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+  }
+
+  .post-peek {
+    flex: none;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+
+  /*
+   * Wide screens: the stage shows a cover, whole and centred; the hovered or focused row's takes its place.
+   * Only in the chapter on screen, so a row peeking in from the next one cannot paint over this stage.
+   */
+  @media (min-width: 60rem) {
+    .post-cover,
+    .post-peek {
+      position: fixed;
+      top: var(--header-h);
+      bottom: 9rem;
+      left: var(--stage-pad);
+      width: calc(var(--stage-w) - 2 * var(--stage-pad));
+      height: auto;
+      max-height: calc(100% - var(--header-h) - 9rem);
+      margin-block: auto;
+      border-radius: 12px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .post-peek {
+      display: none;
+      z-index: 2;
+    }
+
+    .chapter[data-active] .post-row:is(:hover, :focus-within) .post-peek {
+      display: block;
+      animation: peek-in 0.2s;
+    }
+
+    .chapter[data-active]:has(.post-row:is(:hover, :focus-within)) .post-cover {
+      visibility: hidden;
+    }
+  }
+
+  /* A book's review over the stage; narrow screens have the row's dialog instead. */
+  .book-peek {
+    display: none;
+  }
+
+  @media (min-width: 60rem) {
+    .book-peek {
+      --star: #fbbf24;
+      display: block;
+      position: fixed;
+      top: var(--header-h);
+      bottom: 8rem;
+      left: 0;
+      z-index: 2;
+      width: var(--stage-w);
+      overflow-y: auto;
+      scrollbar-color: color-mix(in srgb, var(--tone-ink) 45%, transparent) transparent;
+      padding: 1rem var(--stage-pad) 3rem;
+      background: var(--tone);
+      color: var(--tone-ink);
+      /* Fades the last lines to show there is more to scroll. */
+      mask-image: linear-gradient(#000 calc(100% - 3rem), transparent);
+      animation: peek-in 0.2s;
+    }
+  }
+
+  @keyframes peek-in {
+    from { opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chapter-art,
+    .quote-stack > figure {
+      transition: none;
+    }
+
+    .book-peek,
+    .chapter[data-active] .post-row:is(:hover, :focus-within) .post-peek {
+      animation: none;
+    }
+  }
+
+  /* ---- /resume: hovering or focusing a region (list row or map dots) lights that region on the map. ---- */
+  .map-land { stroke: color-mix(in srgb, var(--tone-ink) 25%, transparent); }
+  .map-dots { stroke: color-mix(in srgb, var(--tone-ink) 55%, transparent); transition: stroke 0.15s, stroke-width 0.15s; }
   .map-hit { stroke: transparent; }
   .resume-row { transition: background-color 0.15s; }
   .resume:has([data-region="india"]:is(:hover, :focus-visible)) .map-dots[data-region="india"],
@@ -135,9 +563,8 @@
   .resume:has([data-region="uk-ireland"]:is(:hover, :focus-visible)) .map-dots[data-region="uk-ireland"],
   .resume:has([data-region="dach"]:is(:hover, :focus-visible)) .map-dots[data-region="dach"],
   .resume:has([data-region="gulf"]:is(:hover, :focus-visible)) .map-dots[data-region="gulf"] {
-    stroke: var(--foreground);
+    stroke: var(--tone-ink);
     stroke-width: 0.95;
-    filter: drop-shadow(0 0 3px var(--foreground));
   }
   .resume:has([data-region="india"]:is(:hover, :focus-visible)) .resume-row[data-region="india"],
   .resume:has([data-region="us-canada"]:is(:hover, :focus-visible)) .resume-row[data-region="us-canada"],
@@ -146,4 +573,17 @@
   .resume:has([data-region="gulf"]:is(:hover, :focus-visible)) .resume-row[data-region="gulf"] {
     background: var(--surface);
   }
+}
+
+/* Theme icons: unlayered on purpose, because Font Awesome's .fa-solid sets display and is unlayered. */
+.theme-toggle .theme-icon-moon {
+  display: none;
+}
+
+:root[data-theme="light"] .theme-toggle .theme-icon-moon {
+  display: inline-block;
+}
+
+:root[data-theme="light"] .theme-toggle .theme-icon-sun {
+  display: none;
 }

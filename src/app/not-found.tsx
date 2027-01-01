@@ -1,14 +1,13 @@
 import Link from "next/link";
-import MainContent from "@/components/MainContent";
+import Chapter from "@/components/stage/Chapter";
 
 export default function NotFound() {
 	return (
-		<MainContent>
-			<section className="w-full flex flex-col items-center justify-center gap-4 py-32 text-center">
-				<h1 className="text-2xl font-bold">404: page not found</h1>
-				<p className="text-sm text-muted">That page doesn&apos;t exist.</p>
-				<Link href="/" className="btn">Back home</Link>
-			</section>
-		</MainContent>
+		<Chapter page art={<p className="stage-big">404</p>}>
+			<h1 className="heading">This page got zero upvotes, so it left.</h1>
+			<div className="actions">
+				<Link href="/" className="btn">Go home</Link>
+			</div>
+		</Chapter>
 	);
 }

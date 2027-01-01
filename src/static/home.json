@@ -1,9 +1,10 @@
 {
   "hero": {
-    "image": "/images/profile-live.jpg",
+    "image": "/images/profile-gallery.jpg",
     "name": "Jayesh Padhiar",
     "title": "Founder & Builder",
-    "description": "Founder building shippin.io, a permanent software discovery directory. By day, an engineer at Jio. Off the screen: climbing peaks, running, deep reads, and football!",
+    "line": "I build shippin.io, and I work as a software engineer at Jio.",
+    "intro": "I go by Jay. I also write, read and run.",
     "socialLinks": [
       {
         "icon": "fa-brands fa-x-twitter",
@@ -25,31 +26,106 @@
         "platform": "GitHub",
         "url": "https://github.com/jayeshpadhiar"
       }
-    ],
-    "buttons": [
+    ]
+  },
+  "shippin": {
+    "url": "https://shippin.io",
+    "headline": "Software deserves an exit.",
+    "tagline": "Launch it. Grow it. Sell it.",
+    "body": "Put your product on shippin.io. People find it and visit it. Verify your revenue, post a role, promote it, or list it for sale.",
+    "numbers": "400+ products. 500+ users. 30,000 Google impressions. One person building it.",
+    "run": "I run every day. It clears my head and gives me something to chase. For $3 a km, your product comes along and takes the first spot in Launched Today.",
+    "runUrl": "https://shippin.io/advertise/run"
+  },
+  "writing": {
+    "headline": "Blogs with opinions. Technical articles with fewer."
+  },
+  "books": {
+    "quotes": [
       {
-        "label": "Resume",
-        "url": "/resume"
+        "book": "East of Eden",
+        "quote": "He mixed the oldest stories, added that one perfect word, and said: Here. Read it."
       },
       {
-        "label": "Now",
-        "url": "/now"
+        "book": "The 5 AM Club: Own Your Morning. Elevate Your Life",
+        "quote": "Repetitive as hell. It's better to buy a book full of quotes than this."
+      },
+      {
+        "book": "Crime and Punishment",
+        "quote": "No words for this one. The best I've come across in my journey."
+      },
+      {
+        "book": "The Kite Runner",
+        "quote": "hated amir throughout the book man."
+      },
+      {
+        "book": "The Pearl",
+        "quote": "It’s a quick book, like a smooth rock from the beach, fits in your hand, but hits hard when you think about it."
+      },
+      {
+        "book": "Siddhartha",
+        "quote": "Gotta read it again to get some meaning out of it."
+      },
+      {
+        "book": "As a Man Thinketh",
+        "quote": "Treat it as your daily bible!"
+      },
+      {
+        "book": "The Metamorphosis",
+        "quote": "This 70-pager looks like a quick read, but man it's not."
+      },
+      {
+        "book": "Of Mice and Men",
+        "quote": "The weight of doing right by someone who can’t do right by themselves… it’s all buried in this very short book."
+      },
+      {
+        "book": "Eat That Frog! 21 Great Ways to Stop Procrastinating and Get More Done in Less Time",
+        "quote": "Get the tough task done first!"
+      },
+      {
+        "book": "Cannery Row (Cannery Row, #1)",
+        "quote": "These folks are so disarmingly innocent that humor bubbles up from every awkward exchange and half-baked idea."
+      },
+      {
+        "book": "Dopamine Nation: Finding Balance in the Age of Indulgence",
+        "quote": "Happiness and pleasure are two completely different things."
+      },
+      {
+        "book": "The Almanack of Naval Ravikant: A Guide to Wealth and Happiness",
+        "quote": "The best modern philosopher. Absolute best bits of wisdom."
+      },
+      {
+        "book": "Ikigai: The Japanese Secret to a Long and Happy Life",
+        "quote": "Eat till you're 80% full, drink lots of fluids, talk to people, find sense in your work"
       }
     ]
   },
-  "about": [
-    "I'm a founder and builder. I'm building shippin.io, a permanent software discovery directory, and I'm still an engineer at Jio, where I build backend microservices for Jio Loyalty and have shipped real-time, media and rewards platforms — mostly with TypeScript, Node.js, NestJS and Angular. I like being where code meets real-world impact, and where things are built with care.",
-    "Outside of work, I like making side projects that solve small, interesting problems — whether it's automating a task, experimenting with design, or just learning something new. I enjoy working across the stack, especially when I get to keep things simple, fast, and intuitive.",
-    "When I'm not at my desk, you'll probably find me in the mountains, out on a run, reading something existential, or watching/playing football. I like quiet challenges — whether it's climbing a peak, finishing a long book, or running a half marathon (done!) — and just trying to get better at what I do without rushing the process.",
-    "That's me, mostly...the rest changes with the next idea!"
-  ],
-  "products": [
-    {
-      "title": "shippin.io",
-      "description": "A permanent software discovery directory: 200+ products, 500+ users and 10,000 visitors within 3 months of launch.",
-      "url": "https://shippin.io"
-    }
-  ],
+  "github": {
+    "headline": "My own code, outside the day job."
+  },
+  "experience": {
+    "headline": "Software Development Engineer at Jio.",
+    "company": "Jio",
+    "since": "Mumbai. Since July 2022."
+  },
+  "offClock": {
+    "headline": "Half marathon in 2:12. Next is the full one, in Ladakh.",
+    "interests": [
+      "Coffee",
+      "Mountains",
+      "Barça",
+      "Electro-swing"
+    ],
+    "runUrl": "https://www.strava.com/activities/20440902182"
+  },
+  "contact": {
+    "headline": "Say something.",
+    "lines": [
+      "Selling something you built. Looking to buy. About to launch.",
+      "Want to build something together? Write to me."
+    ],
+    "email": "jayeshpadhiar20@gmail.com"
+  },
   "skills": [
     {
       "title": "Languages & Frontend",
@@ -113,29 +189,6 @@
         "Semantic search (VoyageAI)",
         "LLM APIs (OpenRouter)",
         "AI-assisted coding (Claude, Cursor, Hermes Agent)"
-      ]
-    }
-  ],
-  "experience": [
-    {
-      "company": "Jio",
-      "location": "Mumbai, MH",
-      "roles": [
-        {
-          "period": "July 2022 — Present",
-          "title": "Software Development Engineer",
-          "description": [
-            "Develop backend microservices for Jio Loyalty, the reward-points platform behind Ajio, JioMart, Reliance Retail and Tira (NestJS, MongoDB, Redis, RabbitMQ).",
-            "Cut the points-evaluation endpoint's median response time by 67% (207 ms to 69 ms at 500 virtual users) by eliminating redundant database calls.",
-            "Secured partner CSV uploads on a multi-partner platform by building a malware-scanning service from scratch, so only verified files reach downstream services.",
-            "Enabled bulk account management by building, from scratch, a service that updates up to 50,000 accounts per run.",
-            "Covered the APIs with Jest unit and end-to-end tests and k6 load tests of up to 500 virtual users.",
-            "Removed video lag for 50,000+ JioPC users by building, as sole developer, a Chromium extension that offloads playback from the cloud desktop to the Jio STB.",
-            "Cut API response time by 20% on Digital Asset Management, a multi-tenant media platform, while shipping new APIs, features and database-schema migrations (Express, MySQL, RabbitMQ, Redis).",
-            "Shipped on time a JioHotstar (formerly JioCinema) reality-show fantasy game played by around 200,000 users, building its contestant APIs, Socket.IO real-time events and Angular UI (MEAN stack).",
-            "Owned the frontend of JioEngage and JioCoupons, delivering the full Coupons website and most of the pages and components behind Engage's daily gratification projects."
-          ]
-        }
       ]
     }
   ],

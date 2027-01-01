@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import BookCard from "@/components/BookCard";
-import MainContent from "@/components/MainContent";
+import BookShelf from "@/components/BookShelf";
+import Chapter from "@/components/stage/Chapter";
 import { getBooks } from "@/lib/books";
 
 export const metadata: Metadata = {
@@ -11,27 +11,33 @@ export const metadata: Metadata = {
 
 export default function Books() {
 	const books = getBooks();
-	const types = [...new Set(books.flatMap((book) => book.type))].sort((a, b) => a.localeCompare(b));
-	const booksByType = types.map((type) => ({
-		type,
-		books: books.filter((book) => book.type.includes(type)).sort((a, b) => a.status.localeCompare(b.status)),
-	}));
+	const reading = books.filter((book) => book.status === "currently-reading");
+	const finished = books.filter((book) => book.status === "read");
+	// Finished books by Goodreads shelf, newest read first within each (getBooks already sorts that way).
+	const shelves = [...new Set(finished.flatMap((book) => book.type))]
+		.sort((a, b) => a.localeCompare(b))
+		.map((shelf) => ({ shelf, books: finished.filter((book) => book.type.includes(shelf)) }));
 
 	return (
-		<MainContent>
-			<section id="books" className="w-full flex flex-col items-start justify-start gap-8 py-16 mx-auto">
-				<h1 className="text-2xl font-bold">Books I&apos;ve read</h1>
-				{booksByType.map((category) => (
-					<div key={category.type} className="flex flex-col items-start justify-start gap-4 w-full mb-8">
-						<h2 className="text-xl font-bold">{category.type.charAt(0).toUpperCase() + category.type.slice(1)}</h2>
-						<div className="flex flex-row flex-wrap gap-4 justify-start items-start w-full">
-							{category.books.map((book) => (
-								<BookCard key={book.title} book={book} />
-							))}
-						</div>
-					</div>
-				))}
-			</section>
-		</MainContent>
+		<Chapter
+			page
+			title="Books"
+			art={
+				<div className="flex flex-col gap-10">
+					{reading.map((book) => (
+						<p key={book.title} className="flex flex-col gap-2">
+							<span>Reading now</span>
+							<span className="stage-quote font-medium">{book.title}</span>
+							<span>{book.author}</span>
+						</p>
+					))}
+					<p className="lead tabular-nums">{finished.length} finished.</p>
+				</div>
+			}
+		>
+			<h1 className="heading">I read Steinbeck on purpose and The 5 AM Club by mistake.</h1>
+			<p className="soft">The ratings are honest. Some are harsh.</p>
+			<BookShelf shelves={shelves} />
+		</Chapter>
 	);
 }
