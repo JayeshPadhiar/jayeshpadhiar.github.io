@@ -361,20 +361,7 @@
   }
 
   /* ---- Stage art ---- */
-  .portrait {
-    width: min(16rem, 100%);
-    height: auto;
-    aspect-ratio: 3 / 4;
-    align-self: center;
-    border-radius: 24px;
-    object-fit: cover;
-  }
-
   @media (min-width: 60rem) {
-    .portrait {
-      width: min(26rem, 100%, 56svh);
-    }
-
     /* The hero already says the name, large. */
     body:has(.chapter.hero[data-active]) .site-name {
       visibility: hidden;

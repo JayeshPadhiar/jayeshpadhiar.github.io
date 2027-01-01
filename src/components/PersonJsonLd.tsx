@@ -8,7 +8,7 @@ export default function PersonJsonLd() {
 		name: home.hero.name,
 		jobTitle: home.hero.title,
 		url: SITE_URL,
-		image: `${SITE_URL}${home.hero.image}`,
+		image: `${SITE_URL}/images/profile-share.jpg`,
 		sameAs: home.hero.socialLinks.map((link) => link.url).filter((url) => url.startsWith("http")),
 	};
 

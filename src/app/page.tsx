@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import ContributionCalendar from "@/components/ContributionCalendar";
 import NowEntries, { NowDate } from "@/components/NowEntries";
@@ -40,21 +39,8 @@ export default function Home() {
     <>
       <PersonJsonLd />
 
-      <Chapter
-        first
-        className="hero"
-        art={
-          <Image
-            src={hero.image}
-            alt={`${hero.name} looking at a painting in a gallery`}
-            width={660}
-            height={880}
-            priority
-            sizes="(min-width: 60rem) 26rem, 16rem"
-            className="portrait"
-          />
-        }
-      >
+      {/* The hero's stage is left blank on purpose. */}
+      <Chapter first className="hero">
         <h1 className="display">{hero.name}</h1>
         <p className="lead">{hero.line}</p>
         <p className="soft">{hero.intro}</p>
